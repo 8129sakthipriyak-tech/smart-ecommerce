@@ -1,0 +1,314 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Shopping</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    color: #222;
+}
+
+header {
+    background: #172554;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+nav {
+    background: #2563eb;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 12px;
+    font-weight: bold;
+}
+
+.hero {
+    text-align: center;
+    padding: 45px 15px;
+    background: #dbeafe;
+}
+
+.hero h2 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    margin-bottom: 18px;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.search {
+    text-align: center;
+    padding: 20px;
+}
+
+.search input {
+    width: 85%;
+    max-width: 400px;
+    padding: 12px;
+    border: 1px solid #aaa;
+    border-radius: 6px;
+}
+
+h2.section-title {
+    text-align: center;
+    margin: 20px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 18px;
+    padding: 20px;
+}
+
+.product {
+    background: white;
+    padding: 15px;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #ddd;
+}
+
+.product .emoji {
+    font-size: 55px;
+    margin-bottom: 10px;
+}
+
+.product h3 {
+    margin: 10px 0;
+}
+
+.price {
+    color: #2563eb;
+    font-weight: bold;
+    margin: 10px;
+}
+
+.cart {
+    background: white;
+    margin: 20px;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.cart h2 {
+    margin-bottom: 12px;
+}
+
+#cartItems p {
+    padding: 8px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+footer {
+    background: #172554;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+}
+
+@media(max-width: 400px) {
+    .hero h2 {
+        font-size: 24px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🛍️ Smart Shopping</h1>
+    <p>Your Online Shopping Store</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#products">Products</a>
+    <a href="#cart">Cart 🛒</a>
+</nav>
+
+<section class="hero" id="home">
+    <h2>Welcome to Smart Shopping!</h2>
+    <p>Discover amazing products at great prices.</p>
+    <button onclick="goToProducts()">Shop Now</button>
+</section>
+
+<div class="search">
+    <input type="text" id="searchInput"
+    placeholder="Search products..."
+    oninput="searchProducts()">
+</div>
+
+<h2 class="section-title" id="products">
+    Our Products
+</h2>
+
+<section class="products">
+
+    <div class="product" data-name="Headphones">
+        <div class="emoji">🎧</div>
+        <h3>Headphones</h3>
+        <p class="price">₹999</p>
+        <button onclick="addToCart('Headphones',999)">
+            Add to Cart
+        </button>
+    </div>
+
+    <div class="product" data-name="Smart Watch">
+        <div class="emoji">⌚</div>
+        <h3>Smart Watch</h3>
+        <p class="price">₹1499</p>
+        <button onclick="addToCart('Smart Watch',1499)">
+            Add to Cart
+        </button>
+    </div>
+
+    <div class="product" data-name="Shoes">
+        <div class="emoji">👟</div>
+        <h3>Shoes</h3>
+        <p class="price">₹1999</p>
+        <button onclick="addToCart('Shoes',1999)">
+            Add to Cart
+        </button>
+    </div>
+
+    <div class="product" data-name="Backpack">
+        <div class="emoji">🎒</div>
+        <h3>Backpack</h3>
+        <p class="price">₹799</p>
+        <button onclick="addToCart('Backpack',799)">
+            Add to Cart
+        </button>
+    </div>
+
+    <div class="product" data-name="Camera">
+        <div class="emoji">📷</div>
+        <h3>Camera</h3>
+        <p class="price">₹4999</p>
+        <button onclick="addToCart('Camera',4999)">
+            Add to Cart
+        </button>
+    </div>
+
+    <div class="product" data-name="Laptop">
+        <div class="emoji">💻</div>
+        <h3>Laptop</h3>
+        <p class="price">₹39999</p>
+        <button onclick="addToCart('Laptop',39999)">
+            Add to Cart
+        </button>
+    </div>
+
+</section>
+
+<section class="cart" id="cart">
+    <h2>🛒 Shopping Cart</h2>
+    <div id="cartItems">
+        <p>Your cart is empty.</p>
+    </div>
+    <h3 id="total">Total: ₹0</h3>
+    <br>
+    <button onclick="placeOrder()">Place Order</button>
+</section>
+
+<footer>
+    <p>© 2026 Smart Shopping</p>
+    <p>Mini Project - E-Commerce Website</p>
+</footer>
+
+<script>
+let cart = [];
+let total = 0;
+
+function addToCart(name, price) {
+    cart.push({name, price});
+    total += price;
+    updateCart();
+    alert(name + " added to cart!");
+}
+
+function updateCart() {
+    let items = document.getElementById("cartItems");
+    items.innerHTML = "";
+
+    cart.forEach((item, index) => {
+        items.innerHTML += `
+        <p>${item.name} - ₹${item.price}
+        <button onclick="removeItem(${index})">Remove</button>
+        </p>`;
+    });
+
+    if (cart.length === 0) {
+        items.innerHTML = "<p>Your cart is empty.</p>";
+    }
+
+    document.getElementById("total").innerText =
+        "Total: ₹" + total;
+}
+
+function removeItem(index) {
+    total -= cart[index].price;
+    cart.splice(index, 1);
+    updateCart();
+}
+
+function placeOrder() {
+    if (cart.length === 0) {
+        alert("Please add products first!");
+    } else {
+        alert("Your demo order has been placed successfully!");
+        cart = [];
+        total = 0;
+        updateCart();
+    }
+}
+
+function searchProducts() {
+    let search = document.getElementById("searchInput")
+        .value.toLowerCase();
+
+    document.querySelectorAll(".product").forEach(product => {
+        let name = product.dataset.name.toLowerCase();
+        product.style.display =
+            name.includes(search) ? "block" : "none";
+    });
+}
+
+function goToProducts() {
+    document.getElementById("products").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+</script>
+
+</body>
+</html>
